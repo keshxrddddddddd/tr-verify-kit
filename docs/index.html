@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>tr-verify-kit — TR IBAN, TC Algoritma, Plaka ve GSM Doğrulayıcı</title>
+  <meta name="description" content="Açık kaynak TR IBAN (MOD-97), TC Kimlik kontrol basamağı, 81 il plaka ve GSM format doğrulama kütüphanesi." />
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090b10; color: #eef2f8; padding: 32px 18px; }
+    .wrap { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .card { background: #111520; border: 1px solid #22283a; border-radius: 12px; padding: 20px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    p, li { color: #a7b1c6; line-height: 1.6; font-size: 14px; }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid #2a334a; background: #0b0e15; color: #fff; font-size: 14px; }
+    button { padding: 10px 16px; border-radius: 8px; border: 0; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+    pre { margin: 12px 0 0; padding: 12px; border-radius: 8px; background: #090b10; border: 1px solid #1e2433; font-size: 12.5px; overflow-x: auto; color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>tr-verify-kit</h1>
+      <p>Bağımlılıksız açık kaynak <strong>TR IBAN (MOD-97)</strong>, <strong>TC Kimlik algoritma doğrulama</strong>, <strong>81 il plaka çözümleyici</strong> ve <strong>GSM format doğrulayıcı</strong>.</p>
+      <p>Canlı web araçları ve teknik dokümantasyon: <a href="https://panelciler.xyz/" rel="noopener">https://panelciler.xyz</a></p>
+    </div>
+
+    <div class="card">
+      <h2>Canlı IBAN MOD-97 &amp; Plaka Testi</h2>
+      <div class="row">
+        <input id="inp" placeholder="IBAN (TR33...) veya Plaka (34 ABC 123) girin" value="TR33 0006 1005 1978 6457 8413 26" />
+        <button id="run" type="button">Doğrula</button>
+      </div>
+      <pre id="out">Sonuç burada görünür.</pre>
+    </div>
+
+    <div class="card">
+      <h2>İlgili Teknik Rehberler</h2>
+      <ul>
+        <li><a href="https://panelciler.xyz/">Panelciler — 2027 Güncel Sorgu ve Analiz Platformu</a></li>
+        <li><a href="https://panelciler.xyz/ad-soyad-sorgu">Ad Soyad Veri Yapısı ve Arama Rehberi</a></li>
+        <li><a href="https://panelciler.xyz/tc-sorgu">TC Kimlik Algoritması ve Kontrol Basamağı Rehberi</a></li>
+        <li><a href="https://panelciler.xyz/gsm-sorgu">GSM Numara Formatları ve Operatör Rehberi</a></li>
+        <li><a href="https://panelciler.xyz/adres-sorgu">Adres, Bina ve Sokak Kodlama Rehberi</a></li>
+        <li><a href="https://panelciler.xyz/is-yeri-sorgu">İş Yeri, SGK ve NACE Rev.2 Rehberi</a></li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    function mod97(numStr) {
+      let rem = 0;
+      for (let i = 0; i < numStr.length; i += 7) {
+        rem = Number(String(rem) + numStr.slice(i, i + 7)) % 97;
+      }
+      return rem;
+    }
+    document.getElementById('run').addEventListener('click', function () {
+      const val = document.getElementById('inp').value.trim().toUpperCase().replace(/\s+/g, '');
+      const out = document.getElementById('out');
+      if (val.startsWith('TR') && val.length === 26) {
+        const rearranged = val.slice(4) + val.slice(0, 4);
+        const expanded = rearranged.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
+        const ok = mod97(expanded) === 1;
+        out.textContent = JSON.stringify({ type: 'IBAN', iban: val, valid: ok, bankCode: val.slice(4, 9), source: 'https://panelciler.xyz' }, null, 2);
+      } else {
+        const m = val.match(/^(\d{2})([A-Z]{1,3})(\d{2,5})$/);
+        out.textContent = JSON.stringify(m ? { type: 'PLAKA', cityCode: m[1], series: m[2], number: m[3], valid: Number(m[1]) >= 1 && Number(m[1]) <= 81 } : { valid: false, hint: 'TR IBAN veya 34ABC123 formatında plaka girin' }, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>
