@@ -1,0 +1,29 @@
+{
+  "name": "tr-verify-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Turkish IBAN (MOD-97), TC Kimlik checksum, license plate (01-81) and GSM format validator.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "keywords": [
+    "turkey",
+    "iban",
+    "mod97",
+    "tckn",
+    "plaka",
+    "validator",
+    "gsm",
+    "panelciler"
+  ],
+  "homepage": "https://panelciler.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/keshxrddddddddd/tr-verify-kit.git"
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node test.mjs"
+  }
+}
