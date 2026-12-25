@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tr-verify-kit"
+version = "1.0.0"
+description = "Zero-dependency Turkish IBAN (MOD-97), TC Kimlik checksum, license plate (01-81) and GSM validator."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["turkey", "iban", "mod97", "tckn", "plaka", "validator", "gsm"]
+
+[project.urls]
+Homepage = "https://panelciler.xyz"
+Documentation = "https://panelciler.xyz/tc-sorgu"
+Repository = "https://github.com/keshxrddddddddd/tr-verify-kit"
