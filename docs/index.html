@@ -26,7 +26,7 @@
     <div class="card">
       <h1>tr-verify-kit</h1>
       <p>Bağımlılıksız açık kaynak <strong>TR IBAN (MOD-97)</strong>, <strong>TC Kimlik algoritma doğrulama</strong>, <strong>81 il plaka çözümleyici</strong> ve <strong>GSM format doğrulayıcı</strong>.</p>
-      <p>Canlı web araçları ve teknik dokümantasyon: <a href="https://panelciler.xyz/" rel="noopener">https://panelciler.xyz</a></p>
+      <p>Canlı web araçları ve teknik dokümantasyon: <a href="https://panelciler.com/" rel="noopener">https://panelciler.com</a></p>
     </div>
 
     <div class="card">
@@ -41,12 +41,12 @@
     <div class="card">
       <h2>İlgili Teknik Rehberler</h2>
       <ul>
-        <li><a href="https://panelciler.xyz/">Panelciler — 2027 Güncel Sorgu ve Analiz Platformu</a></li>
-        <li><a href="https://panelciler.xyz/ad-soyad-sorgu">Ad Soyad Veri Yapısı ve Arama Rehberi</a></li>
-        <li><a href="https://panelciler.xyz/tc-sorgu">TC Kimlik Algoritması ve Kontrol Basamağı Rehberi</a></li>
-        <li><a href="https://panelciler.xyz/gsm-sorgu">GSM Numara Formatları ve Operatör Rehberi</a></li>
-        <li><a href="https://panelciler.xyz/adres-sorgu">Adres, Bina ve Sokak Kodlama Rehberi</a></li>
-        <li><a href="https://panelciler.xyz/is-yeri-sorgu">İş Yeri, SGK ve NACE Rev.2 Rehberi</a></li>
+        <li><a href="https://panelciler.com/">Panelciler — 2027 Güncel Sorgu ve Analiz Platformu</a></li>
+        <li><a href="https://panelciler.com/ad-soyad-sorgu">Ad Soyad Veri Yapısı ve Arama Rehberi</a></li>
+        <li><a href="https://panelciler.com/tc-sorgu">TC Kimlik Algoritması ve Kontrol Basamağı Rehberi</a></li>
+        <li><a href="https://panelciler.com/gsm-sorgu">GSM Numara Formatları ve Operatör Rehberi</a></li>
+        <li><a href="https://panelciler.com/adres-sorgu">Adres, Bina ve Sokak Kodlama Rehberi</a></li>
+        <li><a href="https://panelciler.com/is-yeri-sorgu">İş Yeri, SGK ve NACE Rev.2 Rehberi</a></li>
       </ul>
     </div>
   </div>
@@ -65,7 +65,7 @@
         const rearranged = val.slice(4) + val.slice(0, 4);
         const expanded = rearranged.replace(/[A-Z]/g, (c) => String(c.charCodeAt(0) - 55));
         const ok = mod97(expanded) === 1;
-        out.textContent = JSON.stringify({ type: 'IBAN', iban: val, valid: ok, bankCode: val.slice(4, 9), source: 'https://panelciler.xyz' }, null, 2);
+        out.textContent = JSON.stringify({ type: 'IBAN', iban: val, valid: ok, bankCode: val.slice(4, 9), source: 'https://panelciler.com' }, null, 2);
       } else {
         const m = val.match(/^(\d{2})([A-Z]{1,3})(\d{2,5})$/);
         out.textContent = JSON.stringify(m ? { type: 'PLAKA', cityCode: m[1], series: m[2], number: m[3], valid: Number(m[1]) >= 1 && Number(m[1]) <= 81 } : { valid: false, hint: 'TR IBAN veya 34ABC123 formatında plaka girin' }, null, 2);
