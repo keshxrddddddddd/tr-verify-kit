@@ -2,7 +2,7 @@
 
 Zero-dependency JavaScript (ESM) & Python toolkit for validating Turkish **IBAN (ISO 13616 MOD-97 + EFT Bank Code)**, **TC Kimlik algorithm checksum**, **Turkish License Plates (01–81)**, and **GSM number formatting**.
 
-Live web tools & documentation: **[panelciler.xyz](https://panelciler.xyz)**
+Live web tools & documentation: **[panelciler.com](https://panelciler.com)**
 
 ## Features
 
@@ -34,11 +34,11 @@ print(parse_plate("34 ABC 123"))
 
 ## Guides & Online Tools
 
-- [Panelciler Ana Sayfa](https://panelciler.xyz/)
-- [TC Kimlik & Algoritma Rehberi](https://panelciler.xyz/tc-sorgu)
-- [GSM Format & Operatör Rehberi](https://panelciler.xyz/gsm-sorgu)
-- [Adres & Bina Kodlama Rehberi](https://panelciler.xyz/adres-sorgu)
-- [İş Yeri & NACE Kod Rehberi](https://panelciler.xyz/is-yeri-sorgu)
+- [Panelciler Ana Sayfa](https://panelciler.com/)
+- [TC Kimlik & Algoritma Rehberi](https://panelciler.com/tc-sorgu)
+- [GSM Format & Operatör Rehberi](https://panelciler.com/gsm-sorgu)
+- [Adres & Bina Kodlama Rehberi](https://panelciler.com/adres-sorgu)
+- [İş Yeri & NACE Kod Rehberi](https://panelciler.com/is-yeri-sorgu)
 
 ## License
 
